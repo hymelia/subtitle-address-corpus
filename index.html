@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reproducible corpus study of forms of address in aligned English–Chinese subtitles.">
+  <meta name="theme-color" content="#142839">
+  <title>Subtitle Address Corpus Explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./data/corpus.js"></script>
+  <script defer src="./simplified.js"></script>
+  <script defer src="./copy.js"></script>
+  <script defer src="./archive.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip" data-label="skip"></a>
+  <header class="mast">
+    <div class="shell top">
+      <a class="wordmark" href="./" data-page="explore" data-label="brand">Subtitle Address Corpus</a>
+      <nav aria-label="Main">
+        <a href="./" data-page="explore" data-label="explore">Explorer</a>
+        <a href="?page=report" data-page="report" data-label="report">Learning Report</a>
+        <a href="?page=codebook" data-page="codebook" data-label="codebook">Codebook</a>
+        <a href="?page=ai" data-page="ai" data-label="ai">AI Declaration</a>
+      </nav>
+      <div class="display-controls">
+      <select class="header-select language" id="language" aria-label="Language / 語言 / 语言">
+        <option value="" lang="en">English</option>
+        <option value="zh" lang="zh-Hant">繁體中文</option>
+        <option value="zh-cn" lang="zh-Hans">简体中文</option>
+      </select>
+      <select class="header-select theme-select" id="theme" aria-label="Color theme"></select>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <section id="explorer">
+      <header class="hero">
+        <div class="hero-text"><h1 data-label="heroTitle"></h1><p data-label="intro"></p></div>
+        <dl class="metrics">
+          <div><dt data-label="sample"></dt><dd id="total">…</dd></div>
+          <div><dt data-label="filtered"></dt><dd id="visible" aria-live="polite">…</dd></div>
+          <div><dt data-label="verified"></dt><dd id="checked">…</dd></div>
+        </dl>
+      </header>
+      <p id="load-error" role="alert" hidden data-label="loadError"></p>
+      <section class="filters" aria-labelledby="filter-title">
+        <h2 id="filter-title" class="sr-only" data-label="filters"></h2>
+        <label class="search"><span data-label="query"></span><input id="q" type="search" maxlength="160" autocomplete="off"></label>
+        <label><span data-label="enForm"></span><select id="en"></select></label>
+        <label><span data-label="zhForm"></span><select id="category"></select></label>
+        <label><span data-label="review"></span><select id="checkedFilter"></select></label>
+        <button id="reset" class="quiet" type="button" data-label="reset"></button>
+      </section>
+      <div class="card access" id="archive-access">
+        <p id="archive-status" role="status"></p>
+        <button class="quiet" type="button" id="archive-retry" data-label="archiveRetry" hidden></button>
+      </div>
+      <details class="card access">
+        <summary data-label="loadLocal"></summary>
+        <p id="local-status" class="caption" role="status"></p>
+        <label><span data-label="chooseLocal"></span><input id="local-data" type="file" accept=".json,application/json"></label>
+      </details>
+      <div class="chart-area">
+      <div class="chart-controls" id="chart-controls" hidden>
+        <p id="chart-status" role="status"></p>
+        <div id="chips" class="chart-chips"></div>
+        <div class="chart-actions">
+          <button id="chart-undo" class="quiet" type="button" data-label="chartUndo"></button>
+          <button id="chart-clear" class="quiet" type="button" data-label="chartClear"></button>
+        </div>
+      </div>
+      <div class="views">
+        <section class="card flow-card" aria-labelledby="flow-title">
+          <h2 id="flow-title" tabindex="-1" data-label="sankey"></h2>
+          <p class="caption" data-label="sankeyCaption"></p>
+          <div id="flow" class="flow-scroll"></div>
+          <div id="keywords" class="keywords"></div>
+        </section>
+        <section class="card" aria-labelledby="tree-title">
+          <h2 id="tree-title" data-label="tree"></h2>
+          <p class="caption" data-label="treeCaption"></p>
+          <div id="tree"></div>
+        </section>
+        <section class="card" aria-labelledby="heat-title">
+          <div class="card-header">
+            <div><h2 id="heat-title" data-label="heat"></h2><p class="caption" data-label="heatCaption"></p></div>
+            <label class="measure"><span data-label="measure"></span><select id="metric"></select></label>
+          </div>
+          <div id="heat" class="table-scroll"></div>
+        </section>
+      </div>
+      </div>
+      <section class="card records">
+        <div class="card-header">
+          <div><h2 data-label="records"></h2><p id="record-summary" class="caption" aria-live="polite"></p></div>
+          <button id="export" class="quiet" type="button" data-label="export"></button>
+        </div>
+        <div class="table-scroll" tabindex="0"><table class="grid">
+          <thead><tr>
+            <th scope="col"><button type="button" data-sort="term" data-label="english"></button></th>
+            <th scope="col"><button type="button" data-sort="anchor" data-label="chinese"></button></th>
+            <th scope="col"><button type="button" data-sort="source_structure" data-label="enForm"></button></th>
+            <th scope="col"><button type="button" data-sort="category" data-label="zhForm"></button></th>
+            <th scope="col" data-label="marker"></th><th scope="col" data-label="review"></th><th scope="col" data-label="source"></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <div class="pager"><button id="prev" class="quiet" type="button" data-label="prev"></button><span id="page-count"></span><button id="next" class="quiet" type="button" data-label="next"></button></div>
+      </section>
+    </section>
+    <article id="document" class="prose" hidden></article>
+  </main>
+  <dialog id="detail">
+    <div class="card-header"><h2 data-label="detail"></h2><form method="dialog"><button class="quiet" type="submit" data-label="close"></button></form></div>
+    <div id="detail-content"></div>
+  </dialog>
+  <footer class="shell"><a href="?page=about" data-page="about" data-label="about">Sources</a> · <span id="footer"></span></footer>
+</body>
+</html>
