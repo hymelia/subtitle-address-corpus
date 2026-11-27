@@ -1,0 +1,163 @@
+{
+  "release": "OpenSubtitles v2024 Moses en–zh_CN",
+  "acquisition_date": "2026-11-19",
+  "source": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2024/moses/en-zh_CN.txt.zip",
+  "etag": "daa79d4f20c95f4acaeeb2d40900023b",
+  "archive_bytes": 594348923,
+  "ranges": {
+    "en.bin": [
+      0,
+      3999999
+    ],
+    "zh.bin": [
+      282152733,
+      286652732
+    ]
+  },
+  "range_sha256": {
+    "en.bin": "ea01c7c652c62502837d0812e32187b9d8d970ecca26c476a39f8ec8a0f99169",
+    "zh.bin": "df2022983f61244d90a9061827e78078fe840a572a700d43cce5307166e9aa2c"
+  },
+  "frame_rows": 200000,
+  "unique_candidates": 3207,
+  "counts": {
+    "edge_candidates": 4157,
+    "length_language_or_markup": 774,
+    "multiple_or_nested_addresses": 28,
+    "duplicate_pair": 147,
+    "excluded_sensitive_term": 1,
+    "inspection_exclusion": 21,
+    "bilingual_or_contaminated_target": 197,
+    "no_independent_dialogue_anchor": 1744,
+    "held_out_pilot": 100,
+    "multiple_turns": 190,
+    "unresolved_address_or_boundary": 33,
+    "multiple_or_unstable_clauses": 306,
+    "referential_title": 1,
+    "final_audit_exclusion": 6
+  },
+  "eligible": 609,
+  "selected": 550,
+  "unselected_eligible": 59,
+  "review": 50,
+  "seeds": {
+    "pilot": 20261119,
+    "codebook_pilot": 2028,
+    "sample": 2026,
+    "review": 2027,
+    "reserve": 202603,
+    "review_reserve": 202704
+  },
+  "review_ids": [
+    "os24-35772",
+    "os24-178601",
+    "os24-32472",
+    "os24-11340",
+    "os24-115098",
+    "os24-68054",
+    "os24-142292",
+    "os24-67544",
+    "os24-124975",
+    "os24-101325",
+    "os24-104627",
+    "os24-32424",
+    "os24-109653",
+    "os24-30148",
+    "os24-87092",
+    "os24-87097",
+    "os24-155438",
+    "os24-192176",
+    "os24-83064",
+    "os24-57494",
+    "os24-118220",
+    "os24-124188",
+    "os24-80563",
+    "os24-168634",
+    "os24-135032",
+    "os24-61963",
+    "os24-182151",
+    "os24-131585",
+    "os24-112453",
+    "os24-39487",
+    "os24-73565",
+    "os24-28332",
+    "os24-115532",
+    "os24-184226",
+    "os24-195019",
+    "os24-35278",
+    "os24-98254",
+    "os24-150241",
+    "os24-138430",
+    "os24-34474",
+    "os24-67289",
+    "os24-98253",
+    "os24-31760",
+    "os24-32428",
+    "os24-191415",
+    "os24-82575",
+    "os24-25799",
+    "os24-36181",
+    "os24-127086",
+    "os24-175987"
+  ],
+  "pilot_screen": {
+    "unclear": 30,
+    "direct": 45,
+    "omit": 5,
+    "alignment": 11,
+    "contamination": 8,
+    "substitute": 1
+  },
+  "category": {
+    "direct": 454,
+    "general": 6,
+    "omit": 79,
+    "substitute": 11
+  },
+  "address_type": {
+    "title": 341,
+    "affection": 60,
+    "formal": 142,
+    "familiar": 7
+  },
+  "audited_exclusions": {
+    "2637": "Target joins two speakers and adds a different address.",
+    "3393": "Target includes a separate proposition about searching for hours.",
+    "156711": "Target lacks the requested action and changes the proposition.",
+    "18970": "Target adds a separate proposition about bossing other people.",
+    "65856": "Target contains a damaged or unrelated continuation.",
+    "195067": "Question proposition changes from rationale to action.",
+    "80641": "Target changes the directional instruction to opening a door.",
+    "43159": "Target turns an affirmative discourse marker into a question and adds unrelated material.",
+    "180249": "The source is a question about drink; the target asserts drunkenness.",
+    "138419": "Ending within five minutes becomes a delivery promise.",
+    "28349": "The Chinese row combines a reading question and unrelated dialogue; the vocative boundary is unresolved.",
+    "181938": "The Chinese row includes two greetings to two different addressees.",
+    "114886": "The Chinese row includes an additional apology.",
+    "62174": "President is an office title here, not a personal name after Mr.",
+    "155158": "Philanthropist denotes an occupation or ironic description here, not a surname.",
+    "111770": "Handcuff and watch denote different objects.",
+    "97446": "The Chinese row adds a separate proposition before the matched utterance.",
+    "97216": "The Chinese row includes a separate command and another address.",
+    "72204": "Mayor is an office title rather than a personal name.",
+    "95954": "Chinese row duplicates the address and includes English dialogue.",
+    "57941": "Opening evening greeting is replaced by a good-night leave-taking; context is unavailable.",
+    "143196": "The target adds an independent question to the aligned assertion.",
+    "67370": "The target drops the named group central to the instruction.",
+    "122821": "The doctor's disbelief becomes a comment about immaturity.",
+    "142054": "The target phrasing can be read as a different question.",
+    "87522": "An unexplained numeric prefix contaminates the target.",
+    "82787": "The target introduces an unrelated instruction before the matched clause."
+  },
+  "audited_reclassifications": {
+    "141276": [
+      "substitute",
+      ""
+    ],
+    "73324": [
+      "substitute",
+      "船长"
+    ]
+  },
+  "student_verified": 50
+}
